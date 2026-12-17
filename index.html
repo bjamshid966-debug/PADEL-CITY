@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Падел Сити — бронирование кортов</title>
+<meta name="description" content="Онлайн-запись на падел-корты: выберите день, время и корт, оплатите на месте.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b class="logo">ПАДЕЛ<span>СИТИ</span></b>
+  <a class="mine-link" href="#mine">Мои записи <i id="cnt" hidden>0</i></a>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Три корта.<br>Ваш час.</h1>
+    <p>Выберите клетки в расписании — цена посчитается сама. Оплата на месте, отмена бесплатна за 3 часа до игры.</p>
+  </div>
+  <svg class="court" viewBox="0 0 200 100" aria-hidden="true"><rect x="2" y="2" width="196" height="96" rx="4"/><line x1="100" y1="2" x2="100" y2="98"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="150" y1="2" x2="150" y2="98"/><line x1="50" y1="50" x2="150" y2="50"/><circle class="ball" cx="132" cy="34" r="5"/></svg>
+</section>
+
+<main class="wrap">
+  <section class="sched">
+    <div class="days" id="days" role="tablist" aria-label="День"></div>
+    <div class="legend"><span class="k free"></span>свободно <span class="k peak"></span>вечер дороже <span class="k busy"></span>занято <span class="k sel"></span>выбрано</div>
+    <div class="scroll"><div class="table" id="table"></div></div>
+  </section>
+
+  <aside class="cart" aria-live="polite">
+    <h2>Ваша запись</h2>
+    <div id="picked" class="muted">Нажмите на свободные клетки в расписании.</div>
+    <label class="chk"><input type="checkbox" id="racket"> Аренда ракеток (+30 000)</label>
+    <label class="chk"><input type="checkbox" id="balls"> Новые мячи (+25 000)</label>
+    <label class="chk"><input type="checkbox" id="coach"> Тренер (+150 000 за час)</label>
+    <p class="total" id="total">0 сум</p>
+    <button id="go" disabled>Записаться</button>
+  </aside>
+</main>
+
+<section class="wrap" id="mine">
+  <h2>Мои записи</h2>
+  <div id="list"></div>
+</section>
+
+<footer>Ташкентская область, парк «Юнусабад» · Ежедневно 08:00–23:00 · +998 71 000 00 00</footer>
+
+<dialog id="dlg">
+  <form id="f" method="dialog">
+    <h3>Последний шаг</h3>
+    <p class="muted" id="dsum"></p>
+    <label>Имя<input name="name" required minlength="2" autocomplete="name"></label>
+    <label>Телефон<input name="phone" type="tel" required pattern="[+0-9 ()\-]{9,}" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+    <div class="row"><button type="button" class="ghost" id="no">Назад</button><button>Подтвердить</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
